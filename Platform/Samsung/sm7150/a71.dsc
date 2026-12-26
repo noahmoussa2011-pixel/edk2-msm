@@ -27,3 +27,7 @@
   gRenegadePkgTokenSpaceGuid.PcdDeviceVendor|"Samsung"
   gRenegadePkgTokenSpaceGuid.PcdDeviceProduct|"Galaxy A71"
   gRenegadePkgTokenSpaceGuid.PcdDeviceCodeName|"a71"
+
+  # SM7150 arch timer PPIs (ArmPkg defaults 27/26 are wrong on SM7150!)
+  gArmTokenSpaceGuid.PcdArmArchTimerVirtIntrNum|19
+  gArmTokenSpaceGuid.PcdArmArchTimerHypIntrNum|16

@@ -16,13 +16,17 @@ jobs:
           sudo apt-get update
           sudo apt-get install -y build-essential uuid-dev clang llvm iasl nasm gcc-aarch64-linux-gnu abootimg python3-pil python3-git gettext libsdl2-2.0-0 libsdl2-dev curl
 
-      - name: Compile real Galaxy A71 (SM-A715F) DSDT from a71-merged10.dsl
+      - name: Fetch real SM7150 Moorea ACPI tables + compile A71 DSDT
         run: |
+          mkdir -p Platform/Samsung/sm7150/AcpiTables
+          for t in APIC CSRT DBG2 FACP FACS GTDT IORT MCFG PPTT; do
+            curl -fsSL "https://raw.githubusercontent.com/Project-Silicium/Silicium-ACPI/main/Silicon/Qualcomm/Moorea/${t}.aml" -o "Platform/Samsung/sm7150/AcpiTables/${t}.aml"
+          done
           curl -fsSL "https://raw.githubusercontent.com/NoNameBuilder/galaxy-a71-win11arm/main/acpi/merged10/a71-merged10.dsl" -o /tmp/a71-merged10.dsl
           sed -i 's/"TAS256X"/"TAS2562"/g' /tmp/a71-merged10.dsl
           iasl -ve -p /tmp/DSDT /tmp/a71-merged10.dsl
-          ls -lh /tmp/DSDT.aml
           cp /tmp/DSDT.aml Platform/Samsung/sm7150/AcpiTables/DSDT.aml
+          ls -lh Platform/Samsung/sm7150/AcpiTables/
 
       - name: Build boot-a71.img
         run: ./build.sh --device a71

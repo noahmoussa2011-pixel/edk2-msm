@@ -19,6 +19,7 @@ jobs:
       - name: Compile real Galaxy A71 (SM-A715F) DSDT from a71-merged10.dsl
         run: |
           curl -fsSL "https://raw.githubusercontent.com/NoNameBuilder/galaxy-a71-win11arm/main/acpi/merged10/a71-merged10.dsl" -o /tmp/a71-merged10.dsl
+          sed -i 's/"TAS256X"/"TAS2562"/g' /tmp/a71-merged10.dsl
           iasl -ve -p /tmp/DSDT /tmp/a71-merged10.dsl
           ls -lh /tmp/DSDT.aml
           cp /tmp/DSDT.aml Platform/Samsung/sm7150/AcpiTables/DSDT.aml
